@@ -66,8 +66,9 @@ describe("CI concurrency", () => {
     expect(workflow.on.pull_request).toBeDefined();
   });
 
-  it("runs the full lane every night", () => {
-    expect(workflow.on.schedule).toEqual([{ cron: expect.stringMatching(/^\d+ \d+ \* \* \*$/) }]);
+  it("keeps full CI available on demand with scheduled runs disabled", () => {
+    expect(workflow.on).not.toHaveProperty("schedule");
+    expect(workflow.on).toHaveProperty("workflow_dispatch");
   });
 
   it("stops a closed PR's run by joining ci.yml's PR group", () => {
